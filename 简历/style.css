@@ -1,0 +1,406 @@
+/* ================= 基础变量与重置 ================= */
+:root {
+    --primary-color: #2c3e50;    /* 深沉蓝灰，用于主标题和头部背景 */
+    --secondary-color: #3498db;  /* 活力蓝色，用于强调色和进度条 */
+    --bg-color: #f4f7f6;         /* 整体页面背景色 */
+    --paper-color: #ffffff;      /* 简历主体背景色 */
+    --text-dark: #333333;        /* 主文本色 */
+    --text-light: #666666;       /* 次文本色 */
+    --border-color: #e0e0e0;     /* 边框颜色 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.5;
+    padding: 20px 12px;
+    font-size: 12px;
+}
+
+/* 紧凑模式 */
+.resume-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--paper-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 12px 10px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+header h2 {
+    font-size: 11px;
+    font-weight: 300;
+    color: #bdc3c7;
+    margin-bottom: 6px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+}
+
+.content {
+    padding: 12px 10px;
+}
+
+section {
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 15px;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    position: relative;
+}
+
+.item {
+    margin-bottom: 10px;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.item-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.item-subtitle {
+    font-size: 11px;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.item-date {
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+.item-desc {
+    font-size: 11px;
+    color: var(--text-light);
+    list-style-position: inside;
+    padding-left: 5px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+}
+
+.skill-name {
+    font-size: 11px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 7px;
+}
+
+.awards-list li {
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.self-eval {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: justify;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 10mm;
+}
+
+@media print {
+    body {
+        background-color: #fff;
+        color: #000;
+        padding: 0;
+    }
+
+    .resume-container {
+        max-width: 100%;
+        width: 210mm;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    header {
+        padding: 8mm;
+    }
+
+    .content {
+        padding: 8mm;
+    }
+
+    section {
+        page-break-inside: avoid;
+        margin-bottom: 10px;
+    }
+
+    section:last-of-type {
+        page-break-inside: allow;
+    }
+
+    .section-title {
+        margin-bottom: 8px;
+        padding-bottom: 4px;
+        border-bottom-width: 1px;
+    }
+
+    .skill-name,
+    .item-date,
+    .item-desc,
+    .self-eval,
+    .contact-info span {
+        font-size: 11px;
+    }
+
+    .progress-bar {
+        height: 6px;
+    }
+
+    .contact-info {
+        gap: 8px;
+    }
+}
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--paper-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* ================= 头部信息 ================= */
+header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 40px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+header h2 {
+    font-size: 18px;
+    font-weight: 300;
+    color: #bdc3c7;
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.contact-info span {
+    display: flex;
+    align-items: center;
+}
+
+/* ================= 主体内容 ================= */
+.content {
+    padding: 40px;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 60px;
+    height: 2px;
+    background-color: var(--secondary-color);
+}
+
+/* ================= 通用列表项 (教育、项目) ================= */
+.item {
+    margin-bottom: 20px;
+}
+
+.item:last-child {
+    margin-bottom: 0;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+}
+
+.item-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.item-subtitle {
+    font-size: 14px;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.item-date {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.item-desc {
+    font-size: 14px;
+    color: var(--text-light);
+    list-style-position: inside;
+    padding-left: 5px;
+}
+
+.item-desc li {
+    margin-bottom: 4px;
+}
+
+/* ================= 专业技能 (进度条) ================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 40px;
+}
+
+.skill {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skill-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--secondary-color);
+    border-radius: 4px;
+    /* 简单的加载动画 */
+    animation: fillProgress 1.5s ease-out forwards;
+    transform-origin: left;
+}
+
+@keyframes fillProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* ================= 获奖证书 & 自我评价 ================= */
+.awards-list {
+    list-style-type: none;
+}
+
+.awards-list li {
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.self-eval {
+    font-size: 14px;
+    color: var(--text-light);
+    text-align: justify;
+}
+
+/* ================= 移动端适配 ================= */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    header {
+        padding: 30px 20px;
+    }
+
+    .content {
+        padding: 25px 20px;
+    }
+
+    .item-header {
+        flex-direction: column;
+    }
+
+    .item-date {
+        margin-top: 2px;
+        font-size: 13px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
